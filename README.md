@@ -1,76 +1,173 @@
-Sistema de Gestão e Geração de Grade Horária Acadêmica
+# Sistema de Gestão e Geração de Grade Horária Acadêmica
 
+Aplicação web para alocação e otimização de horários e salas de cursos universitários, baseada no currículo de Engenharia da Computação da Universidade de Pernambuco (UPE).
 
-Visão Geral e Propósito
+## Sumário
 
-O Sistema de Grade Horária é uma aplicação web desenvolvida para resolver o problema de alocação e otimização de horários e salas de aula para cursos universitários (baseado no currículo de Engenharia da Computação da UPE - Universidade de Pernambuco).
-O agendamento manual de turmas frequentemente resulta em conflitos de horários de professores, alocação simultânea da mesma sala, estouro de carga diária e choque de disciplinas do mesmo período. Esta aplicação resolve esses desafios utilizando Teoria dos Grafos (modelando turmas como vértices e restrições operacionais como arestas) e um algoritmo de coloração de grafos com busca em largura (BFS) para distribuição automatizada e eficiente dos horários.
-Stack Tecnológica Principal:
-Linguagem: Python 3.11+
-Framework Web: Flask (Jinja2 Templates)
-Banco de Dados: SQLite3 (Persistência relacional de turmas, professores, salas e alocações)
-Frontend: HTML5, CSS3 (Variáveis CSS e CSS Grid responsivo) e JavaScript (Vanilla JS com manipuladores dinâmicos para edição drag-and-drop e seleções em lote)
-Geração de Relatórios: ReportLab (Exportação nativa da grade em formato PDF)
-Pré-requisitos e Dependências
-Antes de instalar e executar a aplicação, certifique-se de ter as seguintes ferramentas instaladas em seu ambiente de desenvolvimento:
-Git: v2.30+ (para clonar o repositório)
-Python: v3.11 ou superior
-Pip: Gerenciador de pacotes do Python (geralmente incluso no Python)
-Virtualenv / venv: Módulo para isolamento de ambiente (recomendado)
-Guia Passo-a-Passo de Instalação e Execução
-Siga os passos abaixo no seu terminal para clonar o projeto, configurar as dependências, popular o banco de dados e iniciar o servidor em ambiente local.
-1. Clonar o repositório
+- [Visão geral](#visão-geral)
+- [Funcionalidades](#funcionalidades)
+- [Tecnologias](#tecnologias)
+- [Estrutura do projeto](#estrutura-do-projeto)
+- [Pré-requisitos](#pré-requisitos)
+- [Instalação e execução](#instalação-e-execução)
+- [Configuração](#configuração)
+- [Testes e validação](#testes-e-validação)
+- [Licença](#licença)
+
+## Visão geral
+
+O agendamento manual de turmas costuma gerar:
+
+- conflitos de horário entre professores;
+- alocação simultânea da mesma sala;
+- estouro da carga diária;
+- choque entre disciplinas do mesmo período.
+
+O sistema resolve esses problemas com **Teoria dos Grafos**: as turmas são modeladas como vértices e as restrições operacionais como arestas. Um algoritmo de coloração de grafos com **busca em largura (BFS)** distribui os horários automaticamente.
+
+## Funcionalidades
+
+- Geração automática da grade horária
+- Cadastro de turmas, disciplinas, professores, salas e horários
+- Perfis curriculares aplicáveis às turmas
+- Restrições e preferências de professores e bloqueio de horários
+- Edição manual da grade com arrastar e soltar
+- Exportação da grade em PDF e CSV
+
+## Tecnologias
+
+| Camada | Tecnologia |
+|---|---|
+| Linguagem | Python 3.11+ |
+| Framework web | Flask (templates Jinja2) |
+| Banco de dados | SQLite3 |
+| Front-end | HTML5, CSS3 (variáveis e Grid responsivo) e JavaScript puro |
+| Relatórios | ReportLab (exportação em PDF) |
+
+## Estrutura do projeto
+
+```text
+.
+├── src/
+│   ├── app.py                # Aplicação Flask e rotas
+│   ├── repositorio.py        # Acesso aos dados
+│   ├── setup_db.py           # Criação e carga inicial do banco
+│   ├── verificar_regras.py   # Verificação das restrições da grade
+│   ├── database/             # Conexão e carga de dados (SQL)
+│   ├── models/               # Modelos de grafo e turma
+│   ├── services/             # Construção do grafo, algoritmo e geração
+│   ├── static/               # CSS e JavaScript
+│   └── templates/            # Páginas HTML
+├── tests/                    # Testes automatizados
+└── requirements.txt
+```
+
+## Pré-requisitos
+
+- [Git](https://git-scm.com/) 2.30 ou superior
+- [Python](https://www.python.org/) 3.11 ou superior
+- pip (incluso no Python)
+- venv (recomendado)
+
+## Instalação e execução
+
+### 1. Clonar o repositório
+
+```bash
 git clone https://github.com/Marllon-Kauan/Projeto-Teoria-dos-Grafos.git
 cd Projeto-Teoria-dos-Grafos
-2. Criar e ativar o ambiente virtual (venv)
-no Linux / macOS:
+```
+
+### 2. Criar e ativar o ambiente virtual
+
+Linux ou macOS:
+
+```bash
 python3 -m venv venv
 source venv/bin/activate
-no Windows (PowerShell):
+```
+
+Windows (PowerShell):
+
+```powershell
 python -m venv venv
 .\venv\Scripts\Activate.ps1
-3. Instalar pacotes e dependências
+```
+
+### 3. Instalar as dependências
+
+```bash
 pip install -r requirements.txt
-4. Inicializar e popular o banco de dados
-Execute o script de setup para criar o banco de dados SQLite (banco_projeto.db) e carregar os dados iniciais de salas, professores, períodos e disciplinas:
+```
+
+### 4. Criar e popular o banco de dados
+
+O script cria o banco SQLite (`banco_projeto.db`) e carrega os dados iniciais de salas, professores, períodos e disciplinas.
+
+```bash
 cd src
 python setup_db.py
-5. Iniciar o servidor local
-Inicie a aplicação web via Flask (ainda dentro da pasta src):
+```
+
+### 5. Iniciar o servidor
+
+Ainda dentro da pasta `src`:
+
+```bash
 python app.py
-Acesse a aplicação no seu navegador através do endereço: http://127.0.0.1:5000
-Configuração
-A aplicação não lê arquivo .env. As configurações ficam no código:
-SECRET_KEY: definida em src/app.py (trocar antes de colocar em produção).
-Banco de dados: src/banco_projeto.db, definido em DB_PATH no src/repositorio.py.
-Semestre ativo: SEMESTRE_ID no src/repositorio.py (usado também pelo verificar_regras.py).
-Execução de Testes e Licença
-Execução de Testes e Validação de Regras
-A aplicação conta com uma suíte de verificação automatizada para validar a integridade da grade horária gerada e garantir que nenhuma regra do algoritmo de grafos foi violada (ex: sobreposição de horários do mesmo professor, choque de salas ou estouro do limite de aulas consecutivas).
-Testes automatizados (pytest)
+```
+
+Acesse <http://127.0.0.1:5000> no navegador.
+
+## Configuração
+
+A aplicação não lê arquivo `.env`. As configurações ficam no código:
+
+| Configuração | Onde fica | Observação |
+|---|---|---|
+| `SECRET_KEY` | `src/app.py` | Trocar antes de colocar em produção |
+| `DB_PATH` | `src/repositorio.py` | Caminho do banco (`src/banco_projeto.db`) |
+| `SEMESTRE_ID` | `src/repositorio.py` | Semestre ativo, usado também por `verificar_regras.py` |
+
+## Testes e validação
+
+### Testes automatizados (pytest)
+
 Na raiz do projeto, com o ambiente virtual ativo e o banco já criado (passo 4):
+
+```bash
 pip install pytest
 python -m pytest -q
-Os testes de tests/test_qa_grade.py usam um banco temporário e não alteram o banco_projeto.db.
+```
 
-Para rodar a verificação de regras no banco de dados após gerar a grade (dentro da pasta src):
-# Executa a verificação utilizando o limite padrão de 2 aulas seguidas
+Os testes de `tests/test_qa_grade.py` usam um banco temporário e não alteram o `banco_projeto.db`.
+
+### Verificação das regras da grade
+
+Depois de gerar a grade, execute dentro da pasta `src`:
+
+```bash
+# Limite padrão de 2 aulas seguidas
 python verificar_regras.py
 
-# Caso deseje testar com um limite customizado de aulas seguidas (ex: 3 aulas):
+# Limite personalizado (exemplo: 3 aulas seguidas)
 python verificar_regras.py 3
-O script avaliará as seguintes restrições:
-Conflitos de professores no mesmo horário.
-Conflitos de turmas do mesmo período no mesmo horário.
-Alocação dupla da mesma sala.
-Respeito às restrições cadastrais de professores e aos horários bloqueados de cada período (eletivas não sofrem bloqueio).
-Limites de aulas seguidas e de aulas por dia cadastrados para cada professor.
-Cumprimento exato da carga horária semanal.
+```
 
+O script verifica:
 
+- conflitos de professores no mesmo horário;
+- conflitos de turmas do mesmo período no mesmo horário;
+- alocação dupla da mesma sala;
+- restrições dos professores e horários bloqueados de cada período (eletivas não sofrem bloqueio);
+- limites de aulas seguidas e de aulas por dia de cada professor;
+- cumprimento exato da carga horária semanal.
 
-Licença
-Este projeto é disponibilizado sob a licença MIT. Veja o arquivo LICENSE para mais detalhes.
+## Licença
+
+Distribuído sob a licença MIT.
+
+```text
 MIT License
 
 Copyright (c) 2026 Sistema de Grade Horária
@@ -84,3 +181,12 @@ furnished to do so, subject to the following conditions:
 
 The above copyright notice and this permission notice shall be included in all
 copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+```
